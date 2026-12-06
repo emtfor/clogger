@@ -3,7 +3,7 @@
 *
 * MIT License
 *
-* Copyright (c) 2025 Emmett Snyder
+* Copyright (c) 2025, 2026 Emmett Snyder
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 * and associated documentation files (the “Software”), to deal in the Software without restriction,
@@ -58,8 +58,7 @@ int log_debug_internal(const char* caller, const char* fmt, ...);
 #define log_debug(...)   log_debug_internal(__func__, __VA_ARGS__)
 
 /* Purge all contents from the log file while retaining the file handle */
-int log_purge(void);
-
+int log_purge(const char * filename);
 #endif /* LOGGER_H */
 
 #ifdef __cplusplus

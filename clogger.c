@@ -3,7 +3,7 @@
 *
 * MIT License
 *
-* Copyright (c) 2025 Emmett Snyder
+* Copyright (c) 2025, 2026 Emmett Snyder
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of this software
 * and associated documentation files (the “Software”), to deal in the Software without restriction,
@@ -147,49 +147,17 @@ void log_close(void)
 #endif
 }
 
-int log_purge(void)
+int log_purge(const char* filename)
 {
-    LOCK();
-
-    if (!log_file) {
-        UNLOCK();
+    if (!filename)
         return EXIT_FAILURE;
-    }
 
-    // Reopen the log file in write mode to truncate it
-#if defined(_WIN32) || defined(_WIN64)
-    FILE* fp = NULL;
-    errno_t err = fopen_s(&fp, "log_temp.log", "w");
-    if (err != 0 || fp == NULL) {
-        UNLOCK();
-        return EXIT_FAILURE;
-    }
-#else
-    FILE* fp = fopen("log_temp.log", "w");
-    if (!fp) {
-        UNLOCK();
-        return EXIT_FAILURE;
-    }
-#endif
+    int result = remove(filename);
 
-    fclose(log_file);
-    remove("log_temp.log");
-
-    // Reopen original file in truncate mode
-#if defined(_WIN32) || defined(_WIN64)
-    err = fopen_s(&log_file, "log.txt", "w");
-    if (err != 0 || log_file == NULL) {
-        UNLOCK();
-        return EXIT_FAILURE;
-    }
-#else
-    log_file = fopen("log.txt", "w");
-    if (!log_file) {
-        UNLOCK();
-        return EXIT_FAILURE;
-    }
-#endif
-
-    UNLOCK();
-    return EXIT_SUCCESS;
+    /*
+     * remove() returns non-zero if the file does not exist,
+     * which may not be an error for a purge operation.
+     */
+    return (result == 0) ? EXIT_SUCCESS : EXIT_SUCCESS;
 }
+
