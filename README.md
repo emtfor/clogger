@@ -18,14 +18,13 @@ Drop source and header files into your project. Should compile with both g++ and
 Log files need to be initialized with a **file name** and **logging level**. The former specifies where the log goes, the latter what gets written to it.
 
 
-|-------------------|---------|
 | Level             | Value   |
 |-------------------|---------|
 | LOG_LEVEL_ERROR   | 0       |
 | LOG_LEVEL_WARNING | 1       |
 | LOG_LEVEL_INFO    | 2       |
 | LOG_LEVEL_DEBUG   | 3       |
-|-------------------|---------|
+
 
 for example:
 ```c++
